@@ -11,9 +11,11 @@
 
 ## دریافت و اجرا
 
-1. به صفحه‌ی **Actions** همین مخزن در GitHub بروید و آخرین run موفق workflow با نام **Build** را باز کنید.
-2. در بخش **Artifacts** فایل **TextTyper-win-x64** را دانلود کنید.
-3. فایل zip را باز کنید و **TextTyper.exe** را اجرا کنید. نیازی به نصب چیز دیگری نیست.
+1. این لینک را در مرورگر گوشی یا کامپیوتر باز کنید تا آخرین نسخه دانلود شود (نیازی به ورود به GitHub نیست):
+   https://github.com/sohamaraz-ctrl/TextTyper/releases/latest/download/TextTyper.exe
+2. فایل **TextTyper.exe** را اجرا کنید. نیازی به نصب چیز دیگری نیست.
+
+هر بار که تغییری در شاخه‌ی main ثبت شود، workflow به‌صورت خودکار نسخه‌ی جدید را در بخش **Releases** منتشر می‌کند و همین لینک به آن اشاره می‌کند.
 
 ### نوع انتشار: self-contained single-file
 

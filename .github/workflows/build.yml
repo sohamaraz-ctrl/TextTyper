@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -27,3 +30,14 @@ jobs:
           name: TextTyper-win-x64
           path: publish/TextTyper.exe
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "build-${{ github.run_number }}" "publish/TextTyper.exe"
+          --title "TextTyper build ${{ github.run_number }}"
+          --notes "Built from commit ${{ github.sha }}"
+          --target "${{ github.sha }}"
+          --latest
